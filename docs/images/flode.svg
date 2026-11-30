@@ -1,0 +1,19 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 980 200' width='980' height='200' role='img' aria-label='Speed Editor to the app to Resolve'>
+<rect width='980' height='200' fill='#FFFFFF'/>
+<rect x='20' y='50' width='230' height='100' rx='12' fill='#F3F1EC' stroke='#B8BCC4' stroke-width='2'/>
+<text x='135' y='96' font-size='19' font-weight='700' fill='#22252B' text-anchor='middle' font-family='Helvetica Neue, Helvetica, Arial, sans-serif'>Speed Editor</text>
+<text x='135' y='120' font-size='14' fill='#6B7280' text-anchor='middle' font-family='Helvetica Neue, Helvetica, Arial, sans-serif'>you press a key</text>
+<line x1='250' y1='100' x2='360' y2='100' stroke='#22252B' stroke-width='3'/>
+<polygon points='370,100 356,92 356,108' fill='#22252B'/>
+<text x='310' y='86' font-size='14' fill='#6B7280' text-anchor='middle' font-family='Helvetica Neue, Helvetica, Arial, sans-serif'>USB or Bluetooth</text>
+<rect x='370' y='50' width='240' height='100' rx='12' fill='#FCEBD8' stroke='#E58A2E' stroke-width='2'/>
+<text x='490' y='96' font-size='19' font-weight='700' fill='#22252B' text-anchor='middle' font-family='Helvetica Neue, Helvetica, Arial, sans-serif'>Speed Editor Keys</text>
+<text x='490' y='120' font-size='14' fill='#6B7280' text-anchor='middle' font-family='Helvetica Neue, Helvetica, Arial, sans-serif'>the menu bar app</text>
+<line x1='610' y1='100' x2='720' y2='100' stroke='#22252B' stroke-width='3'/>
+<polygon points='730,100 716,92 716,108' fill='#22252B'/>
+<text x='670' y='86' font-size='14' fill='#6B7280' text-anchor='middle' font-family='Helvetica Neue, Helvetica, Arial, sans-serif'>menu item or key</text>
+<rect x='730' y='50' width='230' height='100' rx='12' fill='#E4EEF8' stroke='#2F6FB2' stroke-width='2'/>
+<text x='845' y='96' font-size='19' font-weight='700' fill='#22252B' text-anchor='middle' font-family='Helvetica Neue, Helvetica, Arial, sans-serif'>DaVinci Resolve</text>
+<text x='845' y='120' font-size='14' fill='#6B7280' text-anchor='middle' font-family='Helvetica Neue, Helvetica, Arial, sans-serif'>does the function</text>
+<text x='490' y='185' font-size='14' fill='#6B7280' text-anchor='middle' font-family='Helvetica Neue, Helvetica, Arial, sans-serif'>The app reads the key, looks up the function you gave it and clicks the matching menu item in Resolve.</text>
+</svg>

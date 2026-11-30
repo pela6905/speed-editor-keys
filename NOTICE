@@ -1,0 +1,11 @@
+Speed Editor Keys
+Copyright (c) 2026 pela6905 and contributors. MIT License (see LICENSE).
+
+The Speed Editor authentication algorithm, key codes and LED bits in
+Sources/SpeedEditorCore/Protocol.swift and Keys.swift are re-implemented from
+bmd.py by Sylvain Munaut <tnt@246tNt.com>, https://github.com/smunaut/blackmagic-misc,
+licensed under the Apache License, Version 2.0:
+http://www.apache.org/licenses/LICENSE-2.0
+
+DaVinci Resolve and Speed Editor are trademarks of Blackmagic Design Pty. Ltd.
+This project is not affiliated with Blackmagic Design.
