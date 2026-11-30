@@ -95,20 +95,27 @@ enum Resolve {
 
     // MARK: Keys
 
+    /// Resolve ignores a key released in the same instant it was pressed, so every key goes
+    /// through the pacer. Its wait is a timer in common modes, like the device's own timers.
+    private static let keySource = CGEventSource(stateID: .privateState)
+    private static let pacer = KeyPacer(
+        post: { event in
+            var flags: CGEventFlags = []
+            if event.stroke.shift { flags.insert(.maskShift) }
+            if event.stroke.command { flags.insert(.maskCommand) }
+            if event.stroke.option { flags.insert(.maskAlternate) }
+            if event.stroke.control { flags.insert(.maskControl) }
+            guard let e = CGEvent(keyboardEventSource: keySource, virtualKey: event.stroke.keyCode, keyDown: event.down) else { return }
+            e.flags = flags
+            e.post(tap: .cghidEventTap)
+        },
+        after: { delay, block in
+            let t = Timer(timeInterval: delay, repeats: false) { _ in block() }
+            RunLoop.main.add(t, forMode: .common)
+        })
+
     static func send(_ stroke: KeyStroke, times: Int = 1) {
-        let src = CGEventSource(stateID: .privateState)
-        var flags: CGEventFlags = []
-        if stroke.shift { flags.insert(.maskShift) }
-        if stroke.command { flags.insert(.maskCommand) }
-        if stroke.option { flags.insert(.maskAlternate) }
-        if stroke.control { flags.insert(.maskControl) }
-        for _ in 0..<max(1, times) {
-            for down in [true, false] {
-                guard let e = CGEvent(keyboardEventSource: src, virtualKey: stroke.keyCode, keyDown: down) else { continue }
-                e.flags = flags
-                e.post(tap: .cghidEventTap)
-            }
-        }
+        pacer.send(stroke, times: times)
     }
 
     // MARK: Quit and start

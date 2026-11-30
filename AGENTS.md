@@ -8,6 +8,7 @@ What must never go wrong. Grows each time something goes wrong in a way that can
 - The HID manager and timers are scheduled in `commonModes`, or the device stops while an alert or menu is open.
 - Open the device with `kIOHIDOptionsTypeSeizeDevice`, and never release it on a failed handshake (`handshakeOrRetry()`), or Resolve takes it.
 - Run Resolve's functions through its menus (Accessibility), not shortcuts. Characters such as `[` `]` differ between keyboard layouts.
+- Every key goes through `KeyPacer`. Resolve drops a key that is released in the same instant it is pressed: space, arrows and J/K/L did nothing (found 2026-11-30). A 1 ms or 5 ms wait works, and the next press may follow at once. The wait is a timer in `commonModes`, never a `sleep` on the main thread. The test `keyPacerWaits…` has failed with the bug put back in.
 - A comparison against Resolve's menus only counts if the menu list is non-empty (`missingMenuPaths` returns `nil` otherwise). Verified: without permission it says "could not read", not "0 missing".
 - Compare actions with `isSameFunction(as:)`, never `==`: saved titles are in the language of the build that saved them.
 - Tests that change something run in a throwaway Resolve project, never in a real one.

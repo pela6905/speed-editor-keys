@@ -87,3 +87,24 @@ import Testing
     none.title = "Ingen funktion"
     #expect(none.displayTitle == Action.unassigned.title)
 }
+
+// Resolve ignores a key whose release comes in the same instant as its press (2026-11-30).
+@Test func keyPacerWaitsBeforeEveryReleaseAndKeepsOrder() {
+    var log: [String] = []
+    var timers: [() -> Void] = []
+    let pacer = KeyPacer(
+        post: { log.append("\($0.down ? "down" : "up") \($0.stroke.keyCode)") },
+        after: { delay, block in
+            #expect(delay >= 0.001)
+            log.append("wait")
+            timers.append(block)
+        })
+    pacer.send(.k)
+    pacer.send(.l, times: 2)
+    // Nothing more may go out until the first wait is over.
+    #expect(log == ["down 40", "wait"])
+    while !timers.isEmpty { timers.removeFirst()() }
+    #expect(log == ["down 40", "wait", "up 40",
+                    "down 37", "wait", "up 37",
+                    "down 37", "wait", "up 37"])
+}
