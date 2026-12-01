@@ -1,6 +1,6 @@
 // The manual's chapters as blocks. **bold** is marked with double asterisks.
 const { catalog, keyLabels, standard } = require('./lasin');
-const { forklaring, friKnapp, layout, felsokning } = require('./innehall');
+const { forklaring, friKnapp, resolveEgen, layout, felsokning } = require('./innehall');
 const { fonsterForklaring } = require('./bilder');
 
 function funktionsIndex() {
@@ -26,8 +26,7 @@ function knappTabell() {
     namn,
     rader: rows.flat().map((k) => {
       const id = std[k];
-      if (!id && !friKnapp[k]) throw new Error('Neither function nor explanation for key ' + k);
-      return id ? [labels[k], titel[id], forklaring[id]] : [labels[k], 'Free', friKnapp[k]];
+      return id ? [labels[k], titel[id], forklaring[id]] : [labels[k], 'Resolve\'s own', friKnapp[k] || resolveEgen];
     }),
   });
   return [
@@ -44,7 +43,7 @@ function kapitel() {
       { p: 'Speed Editor Keys is a small app in the macOS menu bar. It lets you decide what each key on your DaVinci Resolve Speed Editor does. It is most useful for the camera keys CAM 1 to CAM 9, which Resolve otherwise only uses for multicam editing.' },
       { bild: 'flode', text: 'How a key press travels from the Speed Editor to Resolve.' },
       { p: 'When you press a key, the app reads which key it was, looks up the function you gave it, and then clicks the matching menu item in Resolve. It is the same as clicking in Resolve\'s menus yourself, only faster.' },
-      { p: 'Resolve does not let other apps share the Speed Editor while it runs. So the app takes over the whole device and does the job of every key, the ordinary ones too. Out of the box the keys do roughly what they do in Resolve, tuned for the Edit page.' },
+      { p: 'Resolve reads all of the Speed Editor\'s ordinary keys itself, even while the app runs. So the app only touches the camera keys CAM 1 to CAM 9, which Resolve does nothing with. Every other key and the wheel do what they have always done in Resolve.' },
       { not: 'This is an unofficial app. It is not made, supported or endorsed by Blackmagic Design. DaVinci Resolve and Speed Editor are trademarks of Blackmagic Design.' },
     ]},
     { id: 'requirements', titel: 'Requirements', block: [
@@ -113,8 +112,8 @@ function kapitel() {
       { p: 'In both cases a dialog asks whether to restart Resolve. If you answer **Restart Resolve**, Resolve quits (asking you to save first), the app takes the Speed Editor and Resolve starts again. If you answered **Not now**, you can do the same later from the icon menu.' },
     ]},
     { id: 'cutpage', titel: 'The Cut page and the Edit page', block: [
-      { p: 'The keys are tuned for the Edit page. Most of them work on the Cut page too, but six of the Speed Editor\'s own Cut page functions (Close Up, Smooth Cut, Live Overwrite, transition duration, Cut and Sync Bin) are out of the app\'s reach. They only exist as buttons on the Cut page, with no command another app can reach.' },
-      { p: 'If you work on the Cut page for a while and want those functions, hand the Speed Editor to Resolve. Both directions need a restart of Resolve, because Resolve only picks up the Speed Editor when it is plugged in or when Resolve starts. It works best if you work in blocks, one page at a time.' },
+      { p: 'Resolve\'s own keys, including the six that only belong to the Cut page (Close Up, Smooth Cut, Live Overwrite, transition duration, Cut and Sync Bin), work as usual on both pages, because the app does not touch them. The camera keys do what you chose, on either page.' },
+      { p: 'If you want the Speed Editor exactly as from the factory for a while, camera keys included, hand it to Resolve. That needs a restart of Resolve, because Resolve only picks up the Speed Editor when it is plugged in or when Resolve starts.' },
       { steg: [
         'Click the icon and choose **Hand Speed Editor to Resolve (restarts Resolve)…**. Resolve asks you to save and restarts. The icon becomes a pause symbol.',
         'Work on the Cut page. The Speed Editor now does exactly what Resolve decides.',
@@ -141,11 +140,12 @@ function kapitel() {
       ]},
     ]},
     { id: 'keys', titel: 'All keys and what they do by default', block: [
-      { bild: 'tangentbord', text: 'The default functions. Orange: the camera keys. Grey with a dashed border: free.' },
-      { p: 'The tables show what each key does when the app is new. "Free" means the key does nothing until you give it a function. Six keys are free because their Resolve function is only a button on the Cut page, with no menu item and no keyboard command. The app cannot reach them, but you can give the keys your own functions.' },
+      { bild: 'tangentbord', text: 'The default functions. Orange: the camera keys. Grey with a dashed border: Resolve\'s own keys.' },
+      { p: 'The tables show what each key does when the app is new. The camera keys have functions from the app. All other keys are "Resolve\'s own": the app leaves them alone, so Resolve does what it always does. You can still give such a key a function in the app, but then both Resolve\'s function and yours run when you press it.' },
       { knapptabeller: knappTabell() },
     ]},
     { id: 'wheel', titel: 'The wheel', block: [
+      { p: 'The wheel and the keys JOG, SHTL and SCRL are Resolve\'s own. The app leaves them alone, so the wheel does what it always has in Resolve. The description below only applies if you give a key a wheel mode in the app (the "Wheel" list), and then both Resolve and the app drive the wheel.' },
       { bild: 'hjulet', text: 'The three wheel modes. Press JOG, SHTL or SCRL to switch. The light shows which mode is on.' },
       { punkter: [
         '**JOG** moves the playhead one frame at a time. Turn faster to move more frames.',

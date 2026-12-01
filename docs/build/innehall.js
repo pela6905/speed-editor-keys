@@ -81,13 +81,14 @@ const forklaring = {
 };
 
 // Keys that have no function by default, and why.
+const resolveEgen = 'Resolve\'s own key. The app leaves it alone, so Resolve does what it always does.';
 const friKnapp = {
-  closeUp: 'Free. In Resolve, Close Up is a button in the Cut page toolbar, with no menu item or keyboard command.',
-  transitionDuration: 'Free. The transition length only changes with a button on the Cut page, with no menu item or keyboard command.',
-  cut: 'Free. In Resolve it picks a hard cut with a button on the Cut page, with no menu item or keyboard command.',
-  smoothCut: 'Free. Smooth Cut is a button on the Cut page, with no menu item or keyboard command.',
-  syncBin: 'Free. Sync Bin only exists on the Cut page. It has a keyboard command in Resolve but no menu item, and does nothing on the Edit page.',
-  liveOverwrite: 'Free. Live overwrite is a button in the Cut page toolbar, with no menu item or keyboard command.',
+  closeUp: 'Resolve does Close Up itself (tested 2026-12-01: it puts a clip on track 2). The app leaves it alone.',
+  transitionDuration: 'Resolve\'s own. Resolve changes the transition length itself on the Cut page.',
+  cut: 'Resolve\'s own. Tested: it changes the timeline on the Edit page.',
+  smoothCut: 'Resolve\'s own. Smooth Cut is a button on the Cut page.',
+  syncBin: 'Resolve\'s own. Tested: it toggles Sync Bin on the Cut page.',
+  liveOverwrite: 'Resolve\'s own. Live overwrite is a button on the Cut page.',
 };
 
 // How the keys sit on the device, row by row (used for the picture).
@@ -128,8 +129,8 @@ const felsokning = [
    'The device does not answer the login. Happens briefly after switching to Bluetooth.',
    'Wait, the app tries again every second. If that does not help: unplug and replug the cable.'],
   ['The wheel is too fast or too slow',
-   'The speed does not suit your hand.',
-   'Open the window (icon › Edit keys…) and drag the "Wheel speed in JOG" slider.'],
+   'The wheel is Resolve\'s own. If you gave a key a wheel mode, the app drives the wheel as well.',
+   'Remove the wheel mode from that key (No function). If you still want the app\'s wheel: drag the "Wheel speed in JOG" slider in the window.'],
   ['After quitting the app the Speed Editor is dead in Resolve',
    'Resolve only picks up the Speed Editor when it is plugged in or when Resolve starts.',
    'Quit with "Quit and restart Resolve", or unplug and replug the Speed Editor (or turn Bluetooth off and on).'],
@@ -144,4 +145,4 @@ const felsokning = [
    'Set Resolve\'s interface language to English in Resolve\'s preferences, or pick another function for that key.'],
 ];
 
-module.exports = { forklaring, friKnapp, layout, felsokning };
+module.exports = { forklaring, friKnapp, resolveEgen, layout, felsokning };

@@ -76,7 +76,7 @@ function block(b) {
   if (b.knapptabeller) return b.knapptabeller.flatMap((g) => [
     new Paragraph({ heading: HeadingLevel.HEADING_2, children: runs(g.namn) }),
     tabell(['Key', 'Function', 'What it does'], g.rader, [1700, 2600, CONTENT - 4300],
-      { fill: (r, i) => (i === 0 && r[0].startsWith('CAM') ? 'F6C796' : r[1] === 'Free' ? 'F1F0EC' : undefined) }),
+      { fill: (r, i) => (i === 0 && r[0].startsWith('CAM') ? 'F6C796' : r[1] === 'Resolve\'s own' ? 'F1F0EC' : undefined) }),
     new Paragraph({ spacing: { after: 120 }, children: [] }),
   ]);
   if (b.index) {

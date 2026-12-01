@@ -1,8 +1,8 @@
 # Speed Editor Keys
 
-Choose what every key on your **DaVinci Resolve Speed Editor** does in DaVinci Resolve, on the Mac.
+Give the nine camera keys (CAM 1-9) on your **DaVinci Resolve Speed Editor** real functions in DaVinci Resolve, on the Mac.
 
-The nine camera keys (CAM 1–9) only matter when you edit multicam. This menu bar app lets you give them, and every other key, the functions you actually use: blade, ripple delete, trim to playhead, switch page, markers, any of Resolve's thousand-plus menu items.
+Resolve uses CAM 1-9 only for multicam editing, and Blackmagic does not let you change them. This menu bar app does: pick a trim, blade, zoom or page switch for each key and it runs the matching Resolve menu item when you press the key.
 
 ![The window where you choose a function for each key](docs/images/window.png)
 
@@ -10,9 +10,8 @@ The nine camera keys (CAM 1–9) only matter when you edit multicam. This menu b
 
 ## What it does
 
-- Takes over the Speed Editor over **USB or Bluetooth** and handles its handshake.
-- Out of the box the keys do roughly what they do in Resolve, tuned for the **Edit page**. Change any key in a window: click it (or press it), pick a function.
-- The jog wheel works in **JOG**, **SHTL** and **SCRL**. Hold TRIM IN, TRIM OUT, ROLL, SLIP SRC or SLIP DEST and the wheel trims or slips one frame per step.
+- Takes **CAM 1-9** over **USB or Bluetooth** and handles the Speed Editor's handshake. Out of the box they are: ripple start to playhead, blade, ripple end to playhead, trim start, trim end, go to Edit page, zoom in, zoom out, go to Cut page. Change any of them in a window: click the key (or press it), pick a function.
+- **Every other key and the jog wheel are left alone.** Resolve reads them itself, even while the app runs, so they do what they always did. You can still give them a function in the app, but then both Resolve's function and yours run.
 - Runs Resolve's functions through its **menus** (via macOS Accessibility), so it works with any keyboard layout and needs no shortcuts.
 - Survives sleep, cable unplugging and Bluetooth switching; renews the handshake every nine minutes.
 - English and Swedish user interface; more languages welcome.
@@ -39,16 +38,13 @@ The full manual, with pictures, every key and a searchable index of all function
 
 ## How it works, and its limits
 
-Resolve opens the Speed Editor **exclusively**: while Resolve has it, no other app can even listen to it. And macOS does not let an ordinary app create a virtual Speed Editor to pass keys on to Resolve (that needs a special Apple entitlement). So this app takes the whole device before Resolve does, and does every key's job itself through Resolve's menus.
-
-That has consequences:
+Resolve reads the Speed Editor even when another app holds it, so ordinary keys and the wheel reach Resolve either way. The camera keys are different: Resolve does nothing with them, so the app does. macOS does not let an ordinary app create a virtual Speed Editor, so the app has to be the one that talks to the device. For that it must be **running before Resolve starts**.
 
 | Situation | What happens |
 |---|---|
-| Resolve starts before the app | Resolve gets the device. The app offers to restart Resolve, and then takes over. |
+| Resolve starts before the app | Resolve gets the device and the camera keys do nothing. The app offers to restart Resolve, and then takes over. |
 | You plug the USB cable in while Resolve runs | Resolve always wins that race (by about 30 ms). Same restart offer. Leave the cable in, or use only Bluetooth. |
-| You want Resolve's own Speed Editor functions (for example on the Cut page) | Menu › *Hand Speed Editor to Resolve*. Resolve restarts and takes it. *Take back* restarts it again. Resolve only picks up a Speed Editor when it is plugged in or when Resolve starts. |
-| Six Cut page functions (Close Up, Smooth Cut, Live Overwrite, transition duration, Cut, Sync Bin) | Not reachable: they are only buttons on the Cut page, with no menu item or keyboard command. These keys start out free for your own functions. |
+| You want the Speed Editor exactly as from the factory for a while | Menu > *Hand Speed Editor to Resolve*. Resolve restarts and takes it. *Take back* restarts it again. |
 | Pressing the jog wheel | Sends nothing; cannot be used. |
 | Resolve in another language | Menu names differ, so functions are not found. The window lists what is missing. |
 

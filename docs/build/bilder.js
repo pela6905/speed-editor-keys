@@ -40,7 +40,7 @@ function tangentbord() {
         const fn = std[k];
         const fill = !fn ? C.free : isCam ? C.cam : isWheel ? C.wheelKey : C.key;
         const tc = !fn ? C.freeText : isCam ? C.camText : C.keyText;
-        const sub = fn ? (kort[fn] || '') : 'free';
+        const sub = fn ? (kort[fn] || '') : 'Resolve';
         out.push(`<rect x='${x}' y='${y}' width='${w}' height='${kh}' rx='7' fill='${fill}'${!fn ? ` stroke='${C.freeText}' stroke-dasharray='4 3'` : ''}/>`);
         out.push(`<text x='${x + 8}' y='${y + 20}' font-size='${labels[k].length > 11 ? 10.5 : 12}' font-weight='700' fill='${tc}' ${FONT}>${esc(labels[k])}</text>`);
         out.push(`<text x='${x + 8}' y='${y + 44}' font-size='13' fill='${tc}' ${FONT} opacity='${fn ? 0.85 : 0.9}'>${esc(sub)}</text>`);
@@ -55,7 +55,7 @@ function tangentbord() {
   out.push(`<text x='${wx}' y='${wy + 6}' font-size='16' fill='#D5D8DE' text-anchor='middle' ${FONT}>Wheel</text>`);
   const W = blocks[2][1] + 3 * (kw + g) + 30, H = 60 + 6 * (kh + g) + 30;
   // Legend
-  const lg = [[C.cam, 'Camera keys: your own functions'], [C.key, 'Usual Resolve functions'], [C.wheelKey, 'Wheel modes'], [C.free, 'Free keys']];
+  const lg = [[C.cam, 'Camera keys: your own functions'], [C.key, 'Usual Resolve functions'], [C.wheelKey, 'Wheel modes'], [C.free, 'Resolve\'s own keys']];
   let leg = '';
   lg.forEach(([c, t], i) => {
     const x = [40, 340, 590, 760][i];
