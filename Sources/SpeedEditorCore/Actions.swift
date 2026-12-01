@@ -166,6 +166,14 @@ public enum Catalog {
     /// The key layout the app starts with. Native keys keep (close to) their Resolve meaning,
     /// the CAM keys get a suggested Edit-page set.
     public static let defaultAssignments: [SpeedEditorKey: String] = [
+        .cam1: "rippleCut", .cam2: "blade", .cam3: "rippleDelete",
+        .cam4: "trimStart", .cam5: "trimEnd",
+        .cam6: "pageMedia", .cam7: "pageEdit", .cam8: "pageColor", .cam9: "pageDeliver",
+    ]
+
+    /// The layout of versions 1 and 2, when the app also took keys Resolve handles itself.
+    /// Only used to recognise those old defaults when a saved profile is upgraded.
+    static let version2Assignments: [SpeedEditorKey: String] = [
         .smartInsert: "insert", .append: "append", .rippleOverwrite: "rippleOverwrite",
         .placeOnTop: "placeOnTop", .sourceOverwrite: "overwrite",
         .markIn: "markIn", .markOut: "markOut",
@@ -177,16 +185,14 @@ public enum Catalog {
         .escape: "undo", .audioLevel: "addMarker", .fullView: "cinemaViewer",
         .split: "blade", .snap: "snapping", .rippleDelete: "rippleDelete",
         .stopPlay: "playStop", .videoOnly: "videoOnly", .audioOnly: "audioOnly",
-        .cam1: "rippleCut", .cam2: "blade", .cam3: "rippleDelete",
-        .cam4: "trimStart", .cam5: "trimEnd",
-        .cam6: "pageMedia", .cam7: "pageEdit", .cam8: "pageColor", .cam9: "pageDeliver",
     ]
 }
 
 /// The user's key layout. Saved as JSON; unknown keys in the file are ignored.
 public struct Profile: Codable, Equatable, Sendable {
     /// 2: VIDEO ONLY and AUDIO ONLY got standard functions (2026-11-30).
-    public static let currentVersion = 2
+    /// 3: Resolve reads the Speed Editor itself, so the app only keeps the CAM keys (2026-12-01).
+    public static let currentVersion = 3
     public var version = Profile.currentVersion
     public var keys: [String: Action]
     /// 1.0 = Resolve's own JOG speed (as measured by koosoli). Default 0.5 felt right in use.
@@ -204,12 +210,12 @@ public struct Profile: Codable, Equatable, Sendable {
         return Profile(keys: keys)
     }
 
-    /// Brings a profile saved by an older version up to date. A key that was empty only because it
-    /// had no standard function then gets the new standard; keys the user changed are left alone.
+    /// Brings a profile saved by an older version up to date. Version 3 empties every key that still
+    /// has its old standard function (Resolve does that itself); keys the user changed are left alone.
     public mutating func upgrade() {
-        if version < 2 {
-            for key in [SpeedEditorKey.videoOnly, .audioOnly] where action(for: key).id == Action.unassigned.id {
-                set(standardAction(for: key), for: key)
+        if version < 3 {
+            for key in SpeedEditorKey.allCases {
+                if let old = Catalog.version2Assignments[key], action(for: key).id == old { set(.unassigned, for: key) }
             }
         }
         version = Profile.currentVersion

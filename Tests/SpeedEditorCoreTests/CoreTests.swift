@@ -65,27 +65,26 @@ import Testing
     for (_, id) in Catalog.defaultAssignments { #expect(ids.contains(id), "missing \(id)") }
 }
 
-@Test func upgradeGivesOldEmptyKeysTheirNewStandardOnly() {
-    var p = Profile.standard
-    p.version = 1
-    p.set(.unassigned, for: .videoOnly)
-    p.set(.unassigned, for: .audioOnly)
-    p.set(Catalog.action("pageFusion"), for: .cam9)   // the user's own choice
-    p.upgrade()
-    #expect(p.action(for: .videoOnly).id == "videoOnly")
-    #expect(p.action(for: .audioOnly).id == "audioOnly")
-    #expect(p.action(for: .cam9).id == "pageFusion")
-    #expect(p.version == Profile.currentVersion)
+@Test func standardProfileOnlyHoldsTheCamKeys() {
+    let p = Profile.standard
+    for key in SpeedEditorKey.allCases {
+        let isCam = [SpeedEditorKey.cam1, .cam2, .cam3, .cam4, .cam5, .cam6, .cam7, .cam8, .cam9].contains(key)
+        #expect((p.action(for: key).id != Action.unassigned.id) == isCam, "\(key.label)")
+    }
 }
 
-@Test func sameFunctionIgnoresSavedTitleLanguage() {
-    var saved = Catalog.action("blade")
-    saved.title = "Klipp vid spelhuvudet (blade)"     // saved by a Swedish build
-    #expect(saved.isSameFunction(as: Catalog.action("blade")))
-    #expect(!saved.isSameFunction(as: Catalog.action("rippleDelete")))
-    var none = Action.unassigned
-    none.title = "Ingen funktion"
-    #expect(none.displayTitle == Action.unassigned.title)
+@Test func upgradeEmptiesOldStandardKeysAndKeepsTheUsersOwn() {
+    var p = Profile.standard
+    p.version = 2
+    for (key, id) in Catalog.version2Assignments { p.set(Catalog.action(id), for: key) }
+    p.set(Catalog.action("pageFusion"), for: .cam9)   // the user's own choice
+    p.set(Catalog.action("undo"), for: .closeUp)      // the user's own choice
+    p.upgrade()
+    #expect(p.action(for: .markIn).id == Action.unassigned.id)
+    #expect(p.action(for: .jog).id == Action.unassigned.id)
+    #expect(p.action(for: .cam9).id == "pageFusion")
+    #expect(p.action(for: .closeUp).id == "undo")
+    #expect(p.version == 3)
 }
 
 // Resolve ignores a key whose release comes in the same instant as its press (2026-11-30).

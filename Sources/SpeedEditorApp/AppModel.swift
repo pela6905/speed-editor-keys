@@ -184,6 +184,8 @@ final class AppModel: ObservableObject {
     }
 
     private func keyPressed(_ key: SpeedEditorKey) {
+        // Every press is logged, also keys with no function, so a press can be matched against what Resolve did.
+        Log.write("press \(key.label)")
         // With this app's own window in front, a key press picks that key for editing.
         if NSApp.isActive, NSApp.keyWindow != nil {
             selectedKey = key
@@ -237,6 +239,8 @@ final class AppModel: ObservableObject {
     }
 
     private func wheelTurned(_ value: Int32) {
+        // No key gives the wheel a mode: Resolve then runs the wheel alone, and the app must not turn it twice.
+        guard profile.keys.values.contains(where: { if case .wheelMode = $0.kind { true } else { false } }) else { return }
         guard Resolve.isFrontmost else { return }
         // Holding a trim key: the wheel nudges the selected edit instead of moving the playhead.
         if heldKeys.contains(where: { profile.action(for: $0).nudgeWithWheel }) {
