@@ -4,7 +4,7 @@ cask "speed-editor-keys" do
 
   url "https://github.com/pela6905/speed-editor-keys/releases/download/v#{version}/SpeedEditorKeys-#{version}.zip"
   name "Speed Editor Keys"
-  desc "Choose what each key on the DaVinci Resolve Speed Editor does"
+  desc "Give the DaVinci Resolve Speed Editor camera keys real functions"
   homepage "https://github.com/pela6905/speed-editor-keys"
 
   depends_on macos: ">= :sonoma"
