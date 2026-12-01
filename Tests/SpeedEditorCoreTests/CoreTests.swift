@@ -108,3 +108,13 @@ import Testing
                     "down 37", "wait", "up 37",
                     "down 37", "wait", "up 37"])
 }
+
+@Test func aMenuPickedFromTheListCountsAsTheStandardFunctionWithTheSameMenuPath() {
+    let picked = Action.resolveMenu(["Trim", "Ripple", "Start to Playhead"])
+    let standard = Catalog.action("rippleStartToPlayhead")
+    #expect(standard.menuPath != nil, "catalogue action has no menu path")
+    #expect(picked.id != standard.id)
+    #expect(picked.isSameFunction(as: standard))
+    #expect(!picked.isSameFunction(as: Catalog.action("rippleEndToPlayhead")))
+    #expect(!Action.unassigned.isSameFunction(as: standard))
+}

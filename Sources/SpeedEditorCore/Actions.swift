@@ -54,8 +54,13 @@ public struct Action: Codable, Hashable, Sendable, Identifiable {
         return Catalog.all.first { $0.id == id }?.title ?? title
     }
 
-    /// Same function, whatever language the saved title is in.
-    public func isSameFunction(as other: Action) -> Bool { id == other.id && kind == other.kind }
+    /// Same function, whatever language the saved title is in, and whether it came from the
+    /// built-in list or was picked from Resolve's menus: two menu actions with the same menu path
+    /// are the same function.
+    public func isSameFunction(as other: Action) -> Bool {
+        if let a = menuPath, let b = other.menuPath { return a == b }
+        return id == other.id && kind == other.kind
+    }
 }
 
 public struct ActionCategory: Sendable, Identifiable {
