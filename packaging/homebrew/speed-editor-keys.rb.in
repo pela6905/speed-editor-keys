@@ -7,7 +7,7 @@ cask "speed-editor-keys" do
   desc "Give the DaVinci Resolve Speed Editor camera keys real functions"
   homepage "https://github.com/pela6905/speed-editor-keys"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Speed Editor Keys.app"
 

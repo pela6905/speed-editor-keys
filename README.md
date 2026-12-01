@@ -29,8 +29,12 @@ Resolve uses CAM 1-9 only for multicam editing, and Blackmagic does not let you 
 Download `Speed Editor Keys.zip` from [Releases](../../releases), unzip it and move the app to Applications. Or with Homebrew:
 
 ```bash
+brew tap pela6905/tap
+brew trust --cask pela6905/tap/speed-editor-keys
 brew install --cask pela6905/tap/speed-editor-keys
 ```
+
+Recent Homebrew versions refuse casks from third-party taps until you trust them, which is what the `brew trust` line does.
 
 On first start, allow the app under **System Settings › Privacy & Security › Accessibility**. It turns on *Open at login* by itself, because it has to start **before** Resolve (see below).
 
