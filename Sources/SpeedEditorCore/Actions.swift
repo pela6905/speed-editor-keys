@@ -166,9 +166,9 @@ public enum Catalog {
     /// The key layout the app starts with. Native keys keep (close to) their Resolve meaning,
     /// the CAM keys get a suggested Edit-page set.
     public static let defaultAssignments: [SpeedEditorKey: String] = [
-        .cam1: "rippleCut", .cam2: "blade", .cam3: "rippleDelete",
+        .cam1: "rippleStartToPlayhead", .cam2: "blade", .cam3: "rippleEndToPlayhead",
         .cam4: "trimStart", .cam5: "trimEnd",
-        .cam6: "pageMedia", .cam7: "pageEdit", .cam8: "pageColor", .cam9: "pageDeliver",
+        .cam6: "pageEdit", .cam7: "zoomIn", .cam8: "zoomOut", .cam9: "pageCut",
     ]
 
     /// The layout of versions 1 and 2, when the app also took keys Resolve handles itself.

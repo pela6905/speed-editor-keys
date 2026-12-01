@@ -53,7 +53,8 @@ import Testing
 @Test func standardProfileCoversEveryKeyAndRoundTrips() throws {
     let p = Profile.standard
     #expect(p.keys.count == SpeedEditorKey.allCases.count, "\(p.keys.count) vs \(SpeedEditorKey.allCases.count)")
-    #expect(p.action(for: .cam1).id == "rippleCut")
+    #expect(p.action(for: .cam1).id == "rippleStartToPlayhead")
+    #expect(p.action(for: .cam9).id == "pageCut")
     #expect(p.action(for: .cam2).id == "blade")
     let data = try JSONEncoder().encode(p)
     #expect(try JSONDecoder().decode(Profile.self, from: data) == p)
